@@ -2,7 +2,7 @@ window.INITIAL_PRESENTATIONS = [
   {
     "id": "pres-khoi6-tuan22",
     "title": "Tuần 22 - Họp giáo viên Khối 6 & Khối 7",
-    "category": "Khối 6",
+    "category": "Khối 6 & 7",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 6 & 7",
     "speaker": "Bộ phận Chuyên môn",

@@ -2525,8 +2525,116 @@
       }
 
       .nav,
-      .progress {
+      .progress,
+      .mx-laser-layer,
+      .mx-ripple {
         display: none !important;
+      }
+    }
+
+    /* =====================================================================
+       BÚT LASER THUYẾT TRÌNH & VÒNG ĐIỂM NHẤN KHI NHẤP CHUỘT
+       ===================================================================== */
+    .nav button.is-laser-on {
+      background: linear-gradient(135deg, #e11d48, #f26522);
+      color: #fff;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, .24);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #laserBtn {
+        display: none;
+      }
+    }
+
+    body.laser-on {
+      cursor: none;
+    }
+
+    body.laser-on .nav,
+    body.laser-on button,
+    body.laser-on a,
+    body.laser-on .seg {
+      cursor: pointer;
+    }
+
+    .mx-laser-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity .2s ease;
+    }
+
+    .mx-laser-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9991;
+      opacity: 0;
+      background: radial-gradient(circle, #ffffff 0%, #ffffff 30%, #ff2e43 64%, #e11d48 100%);
+      box-shadow: 0 0 0 3px rgba(255, 46, 67, .28), 0 0 16px 4px rgba(255, 46, 67, .65);
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity .15s ease, width .14s ease, height .14s ease, margin .14s ease;
+      will-change: transform, opacity;
+    }
+
+    .mx-laser-dot.is-visible {
+      opacity: 1;
+    }
+
+    .mx-laser-dot.is-dim {
+      opacity: .22;
+    }
+
+    .mx-laser-dot.is-pressed {
+      width: 20px;
+      height: 20px;
+      margin: -10px 0 0 -10px;
+      box-shadow: 0 0 0 6px rgba(255, 46, 67, .32), 0 0 22px 6px rgba(255, 46, 67, .75);
+    }
+
+    body.is-idle .mx-laser-dot,
+    body.is-idle .mx-laser-canvas {
+      opacity: 0 !important;
+    }
+
+    .mx-ripple {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      border: 2.5px solid #f26522;
+      background: rgba(242, 101, 34, .14);
+      pointer-events: none;
+      z-index: 9989;
+      animation: mxRipple .52s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .mx-ripple--laser {
+      border-color: #ff2e43;
+      background: rgba(255, 46, 67, .18);
+      border-width: 3px;
+    }
+
+    @keyframes mxRipple {
+      0% {
+        transform: scale(.6);
+        opacity: .9;
+      }
+
+      100% {
+        transform: scale(4.2);
+        opacity: 0;
       }
     }
   </style>
@@ -3136,49 +3244,71 @@
           <img class="slide__logo" src="../../../logo.svg" alt="MathExpress" onerror="logoFallback(this)" />
         </header>
         <div class="slide__body">
-          <div class="grid g-55-45">
-            <article class="card tint t-blue">
-              <div class="card__head">
-                <span class="ico"><i class="fa-solid fa-boxes-stacked"></i></span>
-                <h3>Các dạng phát biểu của Nguyên lí Dirichlet</h3>
-              </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-comment"></i></span>
-                <div>
-                  <h4>Phát biểu trực quan</h4>
-                  <p>Nếu nhốt <b>$4$ con thỏ</b> vào <b>$3$ cái chuồng</b> thì có ít nhất một chuồng có <b>từ $2$ con thỏ
-                      trở lên</b>.</p>
+          <div class="stack" style="gap:16px">
+            <div class="grid g-3">
+              <article class="card tint t-sky">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-comment"></i></span>
+                  <h3>Phát biểu trực quan</h3>
+                  <span class="badge">Bước 1</span>
                 </div>
-              </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-cube"></i></span>
-                <div>
-                  <h4>Nguyên lí Dirichlet cơ bản</h4>
-                  <p>Nếu nhốt $n + 1$ con thỏ vào $n$ chuồng ($n \in \mathbb{N}^*$) thì tồn tại ít nhất một chuồng có
-                    <b>từ $2$ con thỏ trở lên</b>.</p>
+                <div class="formula" style="font-size:15.5px;padding:10px 12px">
+                  $4\text{ thỏ} \longrightarrow 3\text{ chuồng}$
                 </div>
-              </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-cubes"></i></span>
-                <div>
-                  <h4>Nguyên lí Dirichlet tổng quát</h4>
-                  <p>Nếu nhốt $a$ con thỏ vào $b$ cái chuồng mà $a = bq + r\ (0 \lt r \lt b)$ thì phải có ít nhất một
-                    chuồng chứa <b>từ $q + 1$ con thỏ trở lên</b>.</p>
-                </div>
-              </div>
-            </article>
+                <p style="font-size:15.5px;line-height:1.6">Nếu nhốt <b>$4$ con thỏ</b> vào <b>$3$ cái chuồng</b> thì
+                  có ít nhất một chuồng có <b>từ $2$ con thỏ trở lên</b>.</p>
+              </article>
 
-            <article class="card tint t-amber">
+              <article class="card tint t-blue">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-cube"></i></span>
+                  <h3>Dirichlet cơ bản</h3>
+                  <span class="badge">Bước 2</span>
+                </div>
+                <div class="formula" style="font-size:15.5px;padding:10px 12px">
+                  $n + 1\text{ thỏ} \longrightarrow n\text{ chuồng}\ (n \in \mathbb{N}^*)$
+                </div>
+                <p style="font-size:15.5px;line-height:1.6">Nếu nhốt $n + 1$ con thỏ vào $n$ chuồng ($n \in
+                  \mathbb{N}^*$) thì tồn tại ít nhất một chuồng có <b>từ $2$ con thỏ trở lên</b>.</p>
+              </article>
+
+              <article class="card tint t-indigo">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-cubes"></i></span>
+                  <h3>Dirichlet tổng quát</h3>
+                  <span class="badge">Bước 3</span>
+                </div>
+                <div class="formula" style="font-size:15.5px;padding:10px 12px">
+                  $a = bq + r\ (0 \lt r \lt b)$
+                </div>
+                <p style="font-size:15.5px;line-height:1.6">Nếu nhốt $a$ con thỏ vào $b$ cái chuồng mà $a = bq + r\
+                  (0 \lt r \lt b)$ thì phải có ít nhất một chuồng chứa <b>từ $q + 1$ con thỏ trở lên</b>.</p>
+              </article>
+            </div>
+
+            <article class="card tint t-amber" style="padding:16px 20px">
               <div class="card__head">
-                <span class="ico"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <span class="ico ico--sm"><i class="fa-solid fa-triangle-exclamation"></i></span>
                 <h3>Hai điều kiện bắt buộc khi vận dụng</h3>
                 <span class="badge">Cần ghi nhớ</span>
               </div>
-              <ul class="list" style="font-size:16px;gap:12px">
-                <li><b>Số thỏ phải nhiều hơn số chuồng</b> ($a > b$).</li>
-                <li>Thỏ phải được nhốt hết vào trong chuồng nhưng <b>không bắt buộc</b> chuồng nào cũng phải có thỏ.
-                </li>
-              </ul>
+              <div class="grid g-2">
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-1"></i></span>
+                  <div>
+                    <h4>Số thỏ nhiều hơn số chuồng</h4>
+                    <p>Bắt buộc đảm bảo <b>số thỏ phải nhiều hơn số chuồng</b> ($a > b$).</p>
+                  </div>
+                </div>
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-2"></i></span>
+                  <div>
+                    <h4>Nhốt hết thỏ vào chuồng</h4>
+                    <p>Thỏ phải được nhốt hết vào trong chuồng nhưng <b>không bắt buộc</b> chuồng nào cũng phải có thỏ.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
         </div>
@@ -3947,6 +4077,8 @@
         class="fa-solid fa-chevron-right"></i></button>
     <span class="nav__sep"></span>
     <button type="button" id="agendaBtn" title="Về mục lục (M)"><i class="fa-solid fa-list-ul"></i></button>
+    <button type="button" id="laserBtn" title="Bút laser thuyết trình (L)" aria-pressed="false"><i
+        class="fa-solid fa-bullseye"></i></button>
     <button type="button" id="fullscreenBtn" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button>
   </nav>
 
@@ -4096,6 +4228,7 @@
           case 'End': e.preventDefault(); go(total - 1); break;
           case 'f': case 'F': toggleFs(); break;
           case 'm': case 'M': go(agendaIdx); break;
+          case 'l': case 'L': if (window.__toggleLaser) window.__toggleLaser(); break;
         }
       });
 
@@ -4134,6 +4267,118 @@
         };
         ['mousemove', 'mousedown', 'wheel'].forEach(function (ev) { window.addEventListener(ev, wake, { passive: true }); });
         wake();
+
+        // 10. Bút laser thuyết trình (phím L) + Vòng điểm nhấn khi nhấp chuột
+        (function initPresenterPointer() {
+          var laserBtn = document.getElementById('laserBtn');
+          var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var laserOn = false, trail = [], raf = 0;
+
+          var canvas = document.createElement('canvas');
+          canvas.className = 'mx-laser-canvas mx-laser-layer';
+          document.body.appendChild(canvas);
+          var ctx = canvas.getContext('2d');
+
+          var dot = document.createElement('div');
+          dot.className = 'mx-laser-dot mx-laser-layer';
+          document.body.appendChild(dot);
+
+          function resizeCanvas() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(window.innerWidth * dpr);
+            canvas.height = Math.round(window.innerHeight * dpr);
+            canvas.style.width = window.innerWidth + 'px';
+            canvas.style.height = window.innerHeight + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          resizeCanvas();
+          window.addEventListener('resize', resizeCanvas);
+
+          function drawTrail() {
+            var now = performance.now();
+            var life = 220;
+            while (trail.length && now - trail[0].t > life) trail.shift();
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+            if (laserOn && !reduceMotion && trail.length > 1) {
+              ctx.lineCap = 'round';
+              ctx.lineJoin = 'round';
+              for (var i = 1; i < trail.length; i++) {
+                var p0 = trail[i - 1], p1 = trail[i];
+                var age = 1 - (now - p1.t) / life;
+                if (age <= 0) continue;
+                ctx.beginPath();
+                ctx.moveTo(p0.x, p0.y);
+                ctx.lineTo(p1.x, p1.y);
+                ctx.strokeStyle = 'rgba(255, 46, 67, ' + (age * 0.58).toFixed(3) + ')';
+                ctx.lineWidth = Math.max(1.2, age * 6.5);
+                ctx.stroke();
+              }
+            }
+
+            if (trail.length > 0 && laserOn) {
+              raf = requestAnimationFrame(drawTrail);
+            } else {
+              raf = 0;
+              ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            }
+          }
+
+          function setLaser(state) {
+            laserOn = !!state;
+            document.body.classList.toggle('laser-on', laserOn);
+            if (laserBtn) {
+              laserBtn.classList.toggle('is-laser-on', laserOn);
+              laserBtn.setAttribute('aria-pressed', String(laserOn));
+            }
+            if (!laserOn) {
+              dot.classList.remove('is-visible', 'is-dim', 'is-pressed');
+              trail.length = 0;
+              ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+              if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            }
+          }
+          window.__toggleLaser = function () { setLaser(!laserOn); };
+          if (laserBtn) laserBtn.addEventListener('click', function () { setLaser(!laserOn); });
+
+          function spawnRipple(x, y, isLaser) {
+            if (reduceMotion) return;
+            var r = document.createElement('span');
+            r.className = 'mx-ripple' + (isLaser ? ' mx-ripple--laser' : '');
+            r.style.left = x + 'px';
+            r.style.top = y + 'px';
+            document.body.appendChild(r);
+            setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 560);
+          }
+
+          window.addEventListener('mousemove', function (e) {
+            if (!laserOn) return;
+            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg'));
+            dot.style.transform = 'translate3d(' + e.clientX + 'px, ' + e.clientY + 'px, 0)';
+            dot.classList.add('is-visible');
+            dot.classList.toggle('is-dim', overUi);
+            if (!overUi && !reduceMotion) {
+              trail.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+              if (trail.length > 36) trail.shift();
+              if (!raf) raf = requestAnimationFrame(drawTrail);
+            }
+          }, { passive: true });
+
+          window.addEventListener('mousedown', function (e) {
+            if (e.button !== 0) return;
+            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg'));
+            if (laserOn && !overUi) dot.classList.add('is-pressed');
+            if (!overUi) spawnRipple(e.clientX, e.clientY, laserOn);
+          }, { passive: true });
+
+          window.addEventListener('mouseup', function () {
+            dot.classList.remove('is-pressed');
+          }, { passive: true });
+
+          document.addEventListener('mouseleave', function () {
+            dot.classList.remove('is-visible', 'is-pressed');
+          });
+        })();
       }
 
       fit();
