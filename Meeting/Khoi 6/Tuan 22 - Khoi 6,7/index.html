@@ -251,6 +251,197 @@
       border-left: 1px solid #eef2f7;
     }
 
+    .online-sched-tbl {
+      box-shadow: 0 10px 26px -18px rgba(0, 91, 159, .35);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .online-sched-tbl thead th {
+      background: linear-gradient(90deg, #005b9f, #0284c7);
+      text-align: center;
+      padding: 13px 12px;
+      font-size: 15.5px;
+      letter-spacing: .02em;
+    }
+
+    .online-sched-tbl td {
+      text-align: center;
+      padding: 14px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .online-sched-tbl tbody tr.row-g6 td {
+      background: #f8fbff;
+    }
+
+    .online-sched-tbl tbody tr.row-g7 td {
+      background: #fffcf8;
+    }
+
+    .online-sched-tbl td.td-grade {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: .01em;
+      color: #fff !important;
+      border-right: 2px solid #fff;
+    }
+
+    .online-sched-tbl td.td-g6 {
+      background: linear-gradient(135deg, #005b9f, #0284c7) !important;
+    }
+
+    .online-sched-tbl td.td-g7 {
+      background: linear-gradient(135deg, #ea580c, #f26522) !important;
+    }
+
+    .online-sched-tbl td.td-date {
+      font-weight: 800;
+      font-size: 16.5px;
+      color: #0f2137;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .online-sched-tbl tr.row-group-start td {
+      border-top: 2.5px solid #cbd5e1;
+    }
+
+    .online-sched-tbl .sched-time {
+      padding: 6px 13px;
+      font-size: 15px;
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .online-sched-tbl .sched-time--am {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #f59e0b;
+      color: #92400e;
+      box-shadow: 0 3px 10px -6px rgba(217, 119, 6, .55);
+    }
+
+    .platforms--stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .platforms--stack .platform {
+      padding: 11px 14px;
+      gap: 13px;
+      border-width: 1.5px;
+      border-left-width: 5px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px -12px rgba(15, 33, 55, .25);
+    }
+
+    .platforms--stack .platform svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .platforms--stack .platform strong {
+      font-size: 16px;
+    }
+
+    .platforms--stack .platform small {
+      font-size: 13.5px;
+      opacity: .9;
+    }
+
+    .platforms--stack .platform--zoom {
+      border-left-color: #2D8CFF;
+    }
+
+    .platforms--stack .platform--yt {
+      border-left-color: #FF0000;
+    }
+
+    .platforms--stack .platform--fb {
+      border-left-color: #1877F2;
+    }
+
+    /* Hero banner nổi bật cho Slide 5.2 Kiểm tra quý II */
+    .hero-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 16px 22px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, #047857 0%, #059669 55%, #0d9488 100%);
+      color: #fff;
+      box-shadow: 0 14px 30px -18px rgba(4, 120, 87, .55);
+    }
+
+    .hero-strip__left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-strip__ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, .18);
+      border: 1px solid rgba(255, 255, 255, .32);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex: none;
+    }
+
+    .hero-strip__left small {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .9;
+    }
+
+    .hero-strip__left strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      margin-top: 2px;
+    }
+
+    .hero-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 15.5px;
+      font-weight: 800;
+      background: #fff;
+      box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .28);
+    }
+
+    .hero-pill--g6 {
+      color: #005b9f;
+      border: 2px solid #bfdbfe;
+    }
+
+    .hero-pill--g7 {
+      color: #c2410c;
+      border: 2px solid #fed7aa;
+    }
+
     .score-strip {
       display: grid;
       grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -2432,7 +2623,7 @@
               <span class="agenda__num">05</span>
               <span class="agenda__text">
                 <h3>Phần 5: Kế hoạch trong thời gian tới &amp; Thảo luận</h3>
-                <p>Lớp Ôn thi học kì I trực tuyến cho Khối 6 &amp; Khối 7 (đầu tháng 12) và Kiểm tra quý II (16/12 –
+                <p>Lịch ôn tập cuối kì I trực tuyến cho Khối 6 &amp; Khối 7 (30/11 – 06/12) và Kiểm tra quý II (16/12 –
                   22/12).</p>
               </span>
               <span class="agenda__go"><span data-range></span><i class="fa-solid fa-arrow-right"></i></span>
@@ -3503,74 +3694,202 @@
       </section>
 
       <!-- =================================================================
-           PHẦN 5: KẾ HOẠCH TRONG THỜI GIAN TỚI (SLIDE 18)
+           PHẦN 5: KẾ HOẠCH TRONG THỜI GIAN TỚI (SLIDES 18 - 19)
            ================================================================= -->
-      <section class="slide" data-section="5" aria-label="5. Kế hoạch trong thời gian tới">
+      <!-- SLIDE 18: 5.1 LỊCH ÔN TẬP CUỐI KÌ I TRỰC TUYẾN -->
+      <section class="slide" data-section="5" aria-label="5.1 Lịch ôn tập cuối kì I trực tuyến Khối 6 và Khối 7">
         <header class="slide__head">
           <div>
             <div class="eyebrow"><span class="eyebrow__num">05</span>Kế hoạch trong thời gian tới <span
-                class="pill">Tháng 12/2026</span></div>
-            <h2 class="slide__title"><span class="num">5.</span> Ôn thi học kì I &amp; Kiểm tra quý II</h2>
+                class="pill">Khối 6 &amp; Khối 7</span></div>
+            <h2 class="slide__title"><span class="num">5.1</span> Lịch ôn tập cuối kì I trực tuyến</h2>
           </div>
           <img class="slide__logo" src="../../../logo.svg" alt="MathExpress" onerror="logoFallback(this)" />
         </header>
         <div class="slide__body">
-          <div class="grid g-2">
+          <div class="grid g-55-45">
             <article class="card tint t-blue">
               <div class="card__head">
-                <span class="ico"><i class="fa-solid fa-book-open-reader"></i></span>
-                <h3>Lớp ôn thi học kì I (Khối 6 &amp; Khối 7)</h3>
-                <span class="badge"><i class="fa-solid fa-laptop"></i>Trực tuyến</span>
+                <span class="ico"><i class="fa-solid fa-calendar-days"></i></span>
+                <h3>Lịch học chi tiết theo khối</h3>
+                <span class="badge"
+                  style="background:linear-gradient(135deg,#ea580c,#f26522);color:#fff;border-color:transparent">4 buổi
+                  · 30/11 – 06/12</span>
               </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-users"></i></span>
-                <div>
-                  <h4>Đối tượng &amp; hình thức</h4>
-                  <p>Học sinh các lớp <b>Khối 6 và Khối 7</b> · Hình thức học <b>trực tuyến (Online)</b>.</p>
-                </div>
-              </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-calendar-days"></i></span>
-                <div>
-                  <h4>Thời gian triển khai</h4>
-                  <p>Dự kiến triển khai từ <b>đầu tháng 12/2026</b>.</p>
-                </div>
-              </div>
-              <div class="callout mt-auto">
-                <i class="fa-solid fa-bullseye"></i>
-                <div><b>Mục tiêu:</b> Hệ thống hóa các kiến thức trọng tâm, ôn luyện những dạng bài thường gặp và rèn
-                  luyện kĩ năng làm bài cho học sinh chuẩn bị tốt cho kì thi học kì I.</div>
+              <table class="guide-tbl online-sched-tbl">
+                <thead>
+                  <tr>
+                    <th style="width:20%">Khối</th>
+                    <th style="width:21%">Thứ</th>
+                    <th style="width:27%">Ngày</th>
+                    <th style="width:32%">Khung giờ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-g6">
+                    <td class="td-grade td-g6" rowspan="2">Khối 6</td>
+                    <td>Thứ 4</td>
+                    <td class="td-date">02/12/2026</td>
+                    <td><span class="sched-time"><i class="fa-regular fa-clock"></i>19h30 – 21h30</span></td>
+                  </tr>
+                  <tr class="row-g6">
+                    <td>Thứ 6</td>
+                    <td class="td-date">04/12/2026</td>
+                    <td><span class="sched-time"><i class="fa-regular fa-clock"></i>19h30 – 21h30</span></td>
+                  </tr>
+                  <tr class="row-g7 row-group-start">
+                    <td class="td-grade td-g7" rowspan="2">Khối 7</td>
+                    <td>Thứ 2</td>
+                    <td class="td-date">30/11/2026</td>
+                    <td><span class="sched-time"><i class="fa-regular fa-clock"></i>19h30 – 21h30</span></td>
+                  </tr>
+                  <tr class="row-g7">
+                    <td>Chủ nhật</td>
+                    <td class="td-date">06/12/2026</td>
+                    <td><span class="sched-time sched-time--am"><i class="fa-regular fa-clock"></i>09h30 – 11h30</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="callout t-amber mt-auto">
+                <i class="fa-solid fa-bell"></i>
+                <div><b>Lưu ý khung giờ:</b> Buổi <b>Chủ nhật (06/12)</b> của <b>Khối 7</b> học vào <b>buổi sáng (09h30
+                    – 11h30)</b> — Thầy/Cô nhắc kĩ học sinh để tránh nhầm sang khung giờ tối.</div>
               </div>
             </article>
 
-            <article class="card tint t-emerald">
-              <div class="card__head">
-                <span class="ico"><i class="fa-solid fa-calendar-check"></i></span>
-                <h3>Đợt thi khảo sát / Kiểm tra quý II</h3>
-                <span class="badge"><i class="fa-solid fa-clock"></i>16/12 – 22/12/2026</span>
-              </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div class="stack">
+              <article class="card tint t-indigo">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-tower-broadcast"></i></span>
+                  <h3>Hình thức học &amp; kênh phát trực tiếp</h3>
+                </div>
+                <p style="font-size:15px;color:var(--ink)">Học <b>trực tuyến qua Zoom</b>, đồng thời <b>phát trực tiếp
+                    trên YouTube &amp; Facebook</b> của CLB:</p>
+                <div class="platforms--stack">
+                  <div class="platform platform--zoom">
+                    <svg viewBox="0 0 28 28" aria-hidden="true">
+                      <rect width="28" height="28" rx="7" fill="#2D8CFF" />
+                      <path
+                        d="M6.5 10.2A1.7 1.7 0 0 1 8.2 8.5h7.6a1.7 1.7 0 0 1 1.7 1.7v7.6a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7v-7.6Zm12.1 2.2 3.7-2.6a.7.7 0 0 1 1.1.56v7.28a.7.7 0 0 1-1.1.56l-3.7-2.6v-3.2Z"
+                        fill="#fff" />
+                    </svg>
+                    <div><strong>Zoom</strong><small>Phòng học trực tuyến tương tác cùng giáo viên</small></div>
+                  </div>
+                  <div class="platform platform--yt">
+                    <svg viewBox="0 0 28 28" aria-hidden="true">
+                      <rect x="1" y="4.5" width="26" height="19" rx="5.5" fill="#FF0000" />
+                      <path d="M11.5 10.2 18.8 14l-7.3 3.8v-7.6Z" fill="#fff" />
+                    </svg>
+                    <div><strong>YouTube</strong><small>Phát trực tiếp đồng thời trên kênh CLB</small></div>
+                  </div>
+                  <div class="platform platform--fb">
+                    <svg viewBox="0 0 28 28" aria-hidden="true">
+                      <circle cx="14" cy="14" r="14" fill="#1877F2" />
+                      <path
+                        d="M19.3 18.1l.6-4h-3.8v-2.6c0-1.1.5-2.2 2.2-2.2H20V5.9s-1.6-.3-3-.3c-3.1 0-5.1 1.9-5.1 5.2v3.3H8.5v4h3.4V27.8c.7.1 1.4.2 2.1.2s1.4-.1 2.1-.2v-9.7h3.2z"
+                        fill="#fff" />
+                    </svg>
+                    <div><strong>Facebook</strong><small>Phát trực tiếp đồng thời trên Fanpage</small></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card tint t-emerald" style="padding:14px 18px">
+                <div class="card__head">
+                  <span class="ico ico--sm"><i class="fa-solid fa-bullseye"></i></span>
+                  <h3 style="font-size:17.5px">Mục tiêu ôn tập</h3>
+                </div>
+                <p style="font-size:15px;line-height:1.55">Hệ thống hóa kiến thức trọng tâm, ôn luyện các dạng bài
+                  thường gặp và rèn kĩ năng làm bài cho học sinh Khối 6 &amp; Khối 7 tự tin bước vào kì thi cuối kì I.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19: 5.2 ĐỢT THI KHẢO SÁT / KIỂM TRA QUÝ II -->
+      <section class="slide" data-section="5" aria-label="5.2 Đợt thi khảo sát và Kiểm tra quý II">
+        <header class="slide__head">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__num">05</span>Kế hoạch trong thời gian tới <span
+                class="pill">Tháng 12/2026</span></div>
+            <h2 class="slide__title"><span class="num">5.2</span> Đợt thi khảo sát / Kiểm tra quý II</h2>
+          </div>
+          <img class="slide__logo" src="../../../logo.svg" alt="MathExpress" onerror="logoFallback(this)" />
+        </header>
+        <div class="slide__body">
+          <div class="stack" style="gap:16px">
+            <div class="hero-strip">
+              <div class="hero-strip__left">
+                <div class="hero-strip__ico"><i class="fa-solid fa-calendar-check"></i></div>
                 <div>
-                  <h4>Thời gian &amp; phạm vi tổ chức</h4>
-                  <p>Tổ chức đồng bộ từ ngày <b>16/12/2026 đến ngày 22/12/2026</b> (<b>Buổi 22</b> ở Khối 6 và
-                    <b>Buổi 23</b> ở Khối 7) cho toàn bộ các hệ lớp.</p>
+                  <small>Thời gian tổ chức đồng bộ toàn hệ thống</small>
+                  <strong>Từ ngày 16/12/2026 đến ngày 22/12/2026</strong>
                 </div>
               </div>
-              <div class="issue">
-                <span class="ico ico--sm"><i class="fa-solid fa-clipboard-check"></i></span>
-                <div>
-                  <h4>Yêu cầu triển khai với giáo viên</h4>
-                  <p>Chủ động nhắc nhở học sinh ôn tập kĩ các kiến thức đã học; theo dõi và thực hiện đầy đủ công tác tổ
-                    chức thi, chấm bài, nhập điểm và nhận xét <b>đúng tiến độ đã thông báo</b>.</p>
+              <div class="hero-pills">
+                <span class="hero-pill hero-pill--g6"><i class="fa-solid fa-graduation-cap"></i>Khối 6 · Buổi 22</span>
+                <span class="hero-pill hero-pill--g7"><i class="fa-solid fa-graduation-cap"></i>Khối 7 · Buổi 23</span>
+              </div>
+            </div>
+
+            <div class="grid g-2">
+              <article class="card tint t-blue">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-layer-group"></i></span>
+                  <h3>Phạm vi &amp; công tác chuẩn bị</h3>
+                  <span class="badge">Toàn bộ các hệ lớp</span>
                 </div>
-              </div>
-              <div class="callout mt-auto">
-                <i class="fa-solid fa-bullseye"></i>
-                <div><b>Mục tiêu:</b> Đánh giá sát thực lực học sinh Khối 6 &amp; Khối 7, đảm bảo dữ liệu điểm số – nhận
-                  xét đầy đủ, chính xác và không lặp lại tồn đọng quý I.</div>
-              </div>
-            </article>
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-users"></i></span>
+                  <div>
+                    <h4>Áp dụng đồng bộ các phân lớp</h4>
+                    <p>Triển khai cho toàn bộ hệ lớp <b>Phiếu 1</b> (Định hướng chuyên), <b>Phiếu 2</b> (Nâng cao) và
+                      <b>Phiếu 3 + 4</b> (Mở rộng – Cơ bản) tại <b>Buổi 22</b> (Khối 6) và <b>Buổi 23</b> (Khối 7).</p>
+                  </div>
+                </div>
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-book-open-reader"></i></span>
+                  <div>
+                    <h4>Nhắc nhở học sinh ôn tập</h4>
+                    <p>Giáo viên chủ động nhắc học sinh ôn tập kĩ các kiến thức trọng tâm đã học trước ngày kiểm tra để
+                      đạt kết quả phản ánh đúng năng lực.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card tint t-orange">
+                <div class="card__head">
+                  <span class="ico"><i class="fa-solid fa-clipboard-check"></i></span>
+                  <h3>Yêu cầu triển khai với giáo viên</h3>
+                  <span class="badge">Đúng tiến độ CLB</span>
+                </div>
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-spell-check"></i></span>
+                  <div>
+                    <h4>Tổ chức thi &amp; chấm bài chuẩn xác</h4>
+                    <p>Thực hiện nghiêm túc quy trình coi thi, chấm bài cẩn thận và đối chiếu khớp điểm thành phần giữa
+                      bài giấy với phần mềm (câu không làm nhập <b>0 điểm</b>).</p>
+                  </div>
+                </div>
+                <div class="issue">
+                  <span class="ico ico--sm"><i class="fa-solid fa-clock"></i></span>
+                  <div>
+                    <h4>Điểm danh, nhập điểm &amp; nhận xét đúng hạn</h4>
+                    <p>Hoàn thành đầy đủ công tác điểm danh, nhập điểm và nhận xét bám sát từng dạng bài <b>đúng tiến độ
+                        đã thông báo</b> — khắc phục triệt để các tồn đọng quý I.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="banner t-emerald">
+              <i class="fa-solid fa-bullseye"></i>
+              <div><b class="lead">Mục tiêu trọng tâm:</b> Đánh giá sát thực lực học sinh Khối 6 &amp; Khối 7, đảm bảo
+                dữ liệu điểm số – nhận xét đầy đủ, chính xác và không lặp lại tồn đọng của kì Khảo sát quý I.</div>
+            </div>
           </div>
         </div>
       </section>
@@ -3623,7 +3942,7 @@
   <nav class="nav" id="slideNav" aria-label="Điều hướng trình chiếu">
     <button type="button" id="prevBtn" title="Slide trước (←, Backspace)"><i
         class="fa-solid fa-chevron-left"></i></button>
-    <span class="nav__count" id="slideCounter">1 / 20</span>
+    <span class="nav__count" id="slideCounter">1 / 21</span>
     <button type="button" id="nextBtn" class="is-primary" title="Slide sau (→, Space, Enter)"><i
         class="fa-solid fa-chevron-right"></i></button>
     <span class="nav__sep"></span>

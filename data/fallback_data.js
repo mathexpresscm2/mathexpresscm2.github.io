@@ -8,7 +8,7 @@ window.INITIAL_PRESENTATIONS = [
     "speaker": "Bộ phận Chuyên môn",
     "date": "2026-11-25",
     "quarter": "Q4-2026",
-    "duration": "60 phút (20 slide tương tác)",
+    "duration": "60 phút (21 slide tương tác)",
     "fileSize": "Interactive HTML Deck (16:9)",
     "pdfUrl": "Meeting/Khoi 6/Tuan 22 - Khoi 6,7/6 +7.pdf",
     "pptxUrl": "Meeting/Khoi 6/Tuan 22 - Khoi 6,7/index.html",
@@ -44,7 +44,7 @@ window.INITIAL_PRESENTATIONS = [
         "page": 2,
         "title": "Tồn đọng Khảo sát quý I & Kế hoạch tháng 12/2026",
         "subtitle": "Rà soát đầy đủ dữ liệu Khối 6 & Khối 7, mẫu nhận xét chuẩn và kế hoạch ôn thi",
-        "content": "<ul><li><strong>Tác phong giảng dạy:</strong> Không dùng thiết bị cá nhân trong giờ dạy; có mặt trước 05 phút (6.4A–LH, 7B2–AK, 7A1–LB, 6B2–HBT); đeo thẻ tên đầy đủ (7.1B–LH, 6B2–MD, 7B3–MD, 7A3–HBT).</li><li><strong>Khảo sát quý I:</strong> Chấm bài chính xác (6A1–CG 15 lỗi, 6T3B–Online), khớp điểm bài giấy &amp; phần mềm (6B3–HD 19 lỗi), nhập 0 điểm câu không làm, đúng thời hạn (6A–MD, 6A3–MD, 6A1–HD, 6A1–AK, 6B2–HBT, 6.3B2–LH, 7.3C–LH, 7A3–CG, 7.3D–LH), điểm danh &amp; nhận xét đủ 4 tiêu chí (6B1–CG, 6B3–CG, 7B1–CG, 6.4A–LH, 6A1–HD).</li><li><strong>Mẫu nhập điểm &amp; nhận xét:</strong> Minh họa nhập điểm thành phần đủ 0,00 và mẫu nhận xét 6 dạng bài theo 2 phần (Điểm làm tốt – Nội dung cần cải thiện).</li><li><strong>Kế hoạch tháng 12:</strong> Lớp Ôn thi học kì I trực tuyến cho Khối 6 &amp; Khối 7 (đầu tháng 12) và Kiểm tra quý II từ 16/12 đến 22/12/2026.</li></ul>",
+        "content": "<ul><li><strong>Tác phong giảng dạy:</strong> Không dùng thiết bị cá nhân trong giờ dạy; có mặt trước 05 phút (6.4A–LH, 7B2–AK, 7A1–LB, 6B2–HBT); đeo thẻ tên đầy đủ (7.1B–LH, 6B2–MD, 7B3–MD, 7A3–HBT).</li><li><strong>Khảo sát quý I:</strong> Chấm bài chính xác (6A1–CG 15 lỗi, 6T3B–Online), khớp điểm bài giấy &amp; phần mềm (6B3–HD 19 lỗi), nhập 0 điểm câu không làm, đúng thời hạn (6A–MD, 6A3–MD, 6A1–HD, 6A1–AK, 6B2–HBT, 6.3B2–LH, 7.3C–LH, 7A3–CG, 7.3D–LH), điểm danh &amp; nhận xét đủ 4 tiêu chí (6B1–CG, 6B3–CG, 7B1–CG, 6.4A–LH, 6A1–HD).</li><li><strong>Mẫu nhập điểm &amp; nhận xét:</strong> Minh họa nhập điểm thành phần đủ 0,00 và mẫu nhận xét 6 dạng bài theo 2 phần (Điểm làm tốt – Nội dung cần cải thiện).</li><li><strong>Kế hoạch tháng 12:</strong> Lớp Ôn tập cuối kì I trực tuyến qua Zoom (phát trực tiếp đồng thời trên YouTube &amp; Facebook) cho Khối 6 (Thứ 4 ngày 02/12 &amp; Thứ 6 ngày 04/12, 19h30 – 21h30) và Khối 7 (Thứ 2 ngày 30/11, 19h30 – 21h30 &amp; Chủ nhật ngày 06/12, 09h30 – 11h30); Kiểm tra quý II từ 16/12 đến 22/12/2026.</li></ul>",
         "notes": "Đánh dấu Vắng mặt cho học sinh đã nghỉ học, đánh dấu Có mặt kèm ghi chú HSM – không tham gia thi cho học sinh mới không dự thi.",
         "badge": "Vận hành & Kế hoạch"
       }
