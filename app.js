@@ -16,13 +16,39 @@
     { key: 'tg', label: 'Trợ giảng', num: 'TG' }
   ];
 
-  var items = [], current = 'all';
+  var items = [], current = 'all', query = '', newestCutoff = 0;
   var $ = function (id) { return document.getElementById(id); };
+  var VALID_KEYS = GROUPS.map(function (g) { return g.key; });
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+
+  function norm(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd');
+  }
+
+  function parseIsoMs(iso) {
+    var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return d ? Date.UTC(+d[1], +d[2] - 1, +d[3]) : 0;
+  }
+
+  function readHashFilter() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    return (VALID_KEYS.indexOf(h) > -1) ? h : 'all';
+  }
+
+  function writeHashFilter(g) {
+    try {
+      var url = g === 'all' ? (location.pathname + location.search) : ('#' + g);
+      history.replaceState(null, '', url);
+    } catch (e) { }
   }
 
   function groupsOf(p) {
@@ -63,17 +89,54 @@
     return m ? m[1] : '';
   }
 
+  function matchesQuery(p, qNorm) {
+    if (!qNorm) return true;
+    return p._search.indexOf(qNorm) > -1;
+  }
+
   function renderFilters() {
+    var qNorm = norm(query.trim());
     $('filters').innerHTML = GROUPS.map(function (g) {
-      var n = g.key === 'all' ? items.length : items.filter(function (p) { return p._gs.indexOf(g.key) > -1; }).length;
-      if (!n) return '';
-      return '<button type="button" data-g="' + g.key + '" aria-pressed="' + (g.key === current) + '">' + g.label + '</button>';
+      var n = items.filter(function (p) {
+        var inGroup = g.key === 'all' || p._gs.indexOf(g.key) > -1;
+        return inGroup && matchesQuery(p, qNorm);
+      }).length;
+      if (!n && !qNorm && g.key !== 'all') return '';
+      return '<button type="button" data-g="' + g.key + '" aria-pressed="' + (g.key === current) + '">' +
+        g.label + '<span class="filters__num">' + n + '</span></button>';
     }).join('');
   }
 
   function renderGrid() {
-    var list = items.filter(function (p) { return current === 'all' || p._gs.indexOf(current) > -1; });
-    $('count').textContent = list.length + ' bài trình chiếu';
+    var qNorm = norm(query.trim());
+    var list = items.filter(function (p) {
+      return (current === 'all' || p._gs.indexOf(current) > -1) && matchesQuery(p, qNorm);
+    });
+    $('count').textContent = qNorm
+      ? 'Tìm thấy ' + list.length + ' bài trình chiếu cho “' + query.trim() + '”'
+      : list.length + ' bài trình chiếu';
+
+    if (!list.length) {
+      $('grid').innerHTML =
+        '<div class="empty">' +
+        '<p>Không tìm thấy bài trình chiếu phù hợp với bộ lọc hiện tại.</p>' +
+        '<button type="button" class="empty__btn" id="resetFiltersBtn">Hiển thị tất cả bài trình chiếu</button>' +
+        '</div>';
+      var resetBtn = $('resetFiltersBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          current = 'all';
+          query = '';
+          if ($('search')) $('search').value = '';
+          syncSearchUi();
+          writeHashFilter('all');
+          renderFilters();
+          renderGrid();
+        });
+      }
+      return;
+    }
+
     $('grid').innerHTML = list.map(function (p) {
       var gs = p._gs, multi = gs.length > 1, n = slideCount(p);
       var g = groupInfo(gs[0]);
@@ -84,18 +147,28 @@
         ? '<span class="thumb__joint">Họp chung</span>Khối ' + gs.map(function (k) { return groupInfo(k).num || groupInfo(k).label; }).join(' &amp; ')
         : esc(g.label);
       var styleAttr = multi
-        ? ' style="--c:var(--' + gs[0] + ');--c2:var(--' + gs[1] + ')"'
+        ? ' style="--c:var(--' + gs[0] + ');--c2:var(--' + gs[1] + ');--c-hi:var(--' + gs[0] + '-hi)"'
         : '';
+      var badges = (p._isNew ? '<span class="thumb__new">Mới</span>' : '') +
+        (n ? '<span class="thumb__count">' + n + ' slide</span>' : '');
       return '<a class="card' + (multi ? ' card--multi' : '') + '" data-g="' + gs[0] + '"' + styleAttr + ' href="' + encodeURI(p.webViewerUrl || '#') + '" target="_blank" rel="noopener">' +
         '<div class="thumb" data-num="' + esc(num) + '">' +
         '<span class="thumb__brand">' + brand + '</span>' +
         '<span class="thumb__title">' + esc(p.title) + '</span>' +
-        (n ? '<span class="thumb__count">' + n + ' slide</span>' : '') +
+        (badges ? '<span class="thumb__badges">' + badges + '</span>' : '') +
         '</div>' +
         '<h2>' + esc(p.title) + '</h2>' +
         '<p class="meta">' + esc(p.audienceBadge || g.label) + ' · ' + fmtDate(p.date) + '</p>' +
         '</a>';
     }).join('');
+  }
+
+  function syncSearchUi() {
+    var inp = $('search'), clr = $('clearSearch');
+    if (!inp) return;
+    var has = inp.value.length > 0;
+    if (clr) clr.hidden = !has;
+    if (inp.parentNode) inp.parentNode.classList.toggle('has-value', has);
   }
 
   $('filters').addEventListener('click', function (e) {
@@ -104,6 +177,46 @@
     var g = b.getAttribute('data-g');
     // Bấm lại khối đang chọn thì bỏ chọn, quay về Tất cả
     current = (g === current) ? 'all' : g;
+    writeHashFilter(current);
+    renderFilters();
+    renderGrid();
+  });
+
+  if ($('search')) {
+    $('search').addEventListener('input', function (e) {
+      query = e.target.value;
+      syncSearchUi();
+      renderFilters();
+      renderGrid();
+    });
+  }
+  if ($('clearSearch')) {
+    $('clearSearch').addEventListener('click', function () {
+      query = '';
+      $('search').value = '';
+      syncSearchUi();
+      renderFilters();
+      renderGrid();
+      $('search').focus();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      var active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+      if ($('search')) { e.preventDefault(); $('search').focus(); }
+    } else if (e.key === 'Escape' && document.activeElement === $('search') && query) {
+      query = '';
+      $('search').value = '';
+      syncSearchUi();
+      renderFilters();
+      renderGrid();
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    current = readHashFilter();
     renderFilters();
     renderGrid();
   });
@@ -138,10 +251,33 @@
   });
 
   function init(data) {
-    items = data.filter(function (p) { return p.webViewerUrl; }).map(function (p) {
+    var raw = data.filter(function (p) { return p.webViewerUrl; });
+    var maxMs = raw.reduce(function (mx, p) { return Math.max(mx, parseIsoMs(p.date)); }, 0);
+    var dayMs = 86400000;
+    var todayMs = Date.now();
+    var hasRecentToday = raw.some(function (p) {
+      var ms = parseIsoMs(p.date);
+      return ms > 0 && (todayMs - ms) <= 14 * dayMs && (todayMs - ms) >= -3 * dayMs;
+    });
+    newestCutoff = hasRecentToday ? (todayMs - 14 * dayMs) : (maxMs - 7 * dayMs);
+
+    items = raw.map(function (p) {
       var gs = groupsOf(p);
-      return Object.assign({}, p, { _g: gs[0], _gs: gs });
+      var ms = parseIsoMs(p.date);
+      var searchBlob = norm([
+        p.title, p.category, p.audienceBadge, p.summary, fmtDate(p.date),
+        Array.isArray(p.tags) ? p.tags.join(' ') : ''
+      ].join(' '));
+      return Object.assign({}, p, {
+        _g: gs[0],
+        _gs: gs,
+        _isNew: ms > 0 && ms >= newestCutoff,
+        _search: searchBlob
+      });
     }).sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+    current = readHashFilter();
+    syncSearchUi();
     renderFilters();
     renderGrid();
   }

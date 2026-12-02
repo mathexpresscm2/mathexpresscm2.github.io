@@ -1,3 +1,4 @@
+// Auto-generated fallback data for file:// offline access
 window.INITIAL_PRESENTATIONS = [
   {
     "id": "pres-khoi6-tuan22",
@@ -58,7 +59,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi6-tuan14",
-    "title": "Tuần 14 - Họp giáo viên khối 6",
+    "title": "Tuần 14 - Họp giáo viên Khối 6",
     "category": "Khối 6",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 6",
@@ -112,7 +113,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi7-tuan14",
-    "title": "Tuần 14 - Họp giáo viên khối 7",
+    "title": "Tuần 14 - Họp giáo viên Khối 7",
     "category": "Khối 7",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 7",
@@ -165,7 +166,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi8-tuan20",
-    "title": "Tuần 20 - Họp giáo viên khối 8",
+    "title": "Tuần 20 - Họp giáo viên Khối 8",
     "category": "Khối 8",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 8",
@@ -200,7 +201,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi8-tuan14",
-    "title": "Tuần 14 - Họp giáo viên khối 8",
+    "title": "Tuần 14 - Họp giáo viên Khối 8",
     "category": "Khối 8",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 8",
@@ -254,7 +255,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi8-tuan10",
-    "title": "Tuần 10 - Họp giáo viên khối 8",
+    "title": "Tuần 10 - Họp giáo viên Khối 8",
     "category": "Khối 8",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 8",
@@ -306,7 +307,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi6-tuan10",
-    "title": "Tuần 10 - Họp giáo viên khối 6",
+    "title": "Tuần 10 - Họp giáo viên Khối 6",
     "category": "Khối 6",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 6",
@@ -356,7 +357,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi7-tuan10",
-    "title": "Tuần 10 - Họp giáo viên khối 7",
+    "title": "Tuần 10 - Họp giáo viên Khối 7",
     "category": "Khối 7",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 7",
@@ -407,7 +408,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi6-tuan5",
-    "title": "Tháng 7 - Họp giáo viên khối 6 (Tuần 5)",
+    "title": "Tháng 7 - Họp giáo viên Khối 6 (Tuần 5)",
     "category": "Khối 6",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 6",
@@ -446,7 +447,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi7-01",
-    "title": "26 tháng 7 - Họp giáo viên khối 7 (Toàn bộ GV)",
+    "title": "26 tháng 7 - Họp giáo viên Khối 7 (Toàn bộ GV)",
     "category": "Khối 7",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 7",
@@ -483,7 +484,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi7-02",
-    "title": "26 tháng 7 - Họp giáo viên khối 7 (GV Mới)",
+    "title": "26 tháng 7 - Họp giáo viên Khối 7 (GV Mới)",
     "category": "Khối 7",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 7",
@@ -520,7 +521,7 @@ window.INITIAL_PRESENTATIONS = [
   },
   {
     "id": "pres-khoi8-tuan6",
-    "title": "Tháng 7 - Họp giáo viên khối 8 (Tuần 6)",
+    "title": "Tháng 7 - Họp giáo viên Khối 8 (Tuần 6)",
     "category": "Khối 8",
     "audience": "Giáo viên",
     "audienceBadge": "GV Khối 8",

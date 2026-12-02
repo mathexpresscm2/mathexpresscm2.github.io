@@ -35,13 +35,26 @@
   </header>
 
   <main class="wrap">
-    <nav class="filters" id="filters" aria-label="Lọc theo khối"></nav>
+    <div class="controls">
+      <nav class="filters" id="filters" aria-label="Lọc theo khối"></nav>
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="search" class="search" placeholder="Tìm chủ đề, chuyên đề, tuần họp..."
+          aria-label="Tìm kiếm bài trình chiếu" autocomplete="off" />
+        <button type="button" id="clearSearch" class="search-clear" aria-label="Xóa từ khóa tìm kiếm" hidden>&times;</button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+    </div>
     <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
   </main>
 
   <footer class="wrap foot">
-    <p class="quote">Stick around. I'm full of bad ideas.</p>
+    <p class="quote">"Imagination is more important than knowledge."</p>
   </footer>
 
   <script src="data/fallback_data.js"></script>

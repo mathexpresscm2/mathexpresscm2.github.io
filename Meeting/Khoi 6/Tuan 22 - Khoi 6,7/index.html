@@ -2527,7 +2527,8 @@
       .nav,
       .progress,
       .mx-laser-layer,
-      .mx-ripple {
+      .mx-ripple,
+      .mx-modal {
         display: none !important;
       }
     }
@@ -2554,8 +2555,190 @@
     body.laser-on .nav,
     body.laser-on button,
     body.laser-on a,
-    body.laser-on .seg {
+    body.laser-on .seg,
+    body.laser-on .mx-modal button {
       cursor: pointer;
+    }
+
+    body.laser-on .mx-modal {
+      cursor: default;
+    }
+
+    /* =====================================================================
+       XEM TỔNG QUAN LƯỚI SLIDE (G) & BẢNG PHÍM TẮT (?)
+       ===================================================================== */
+    .mx-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(15, 23, 42, .72);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .18s ease, visibility .18s ease;
+    }
+
+    .mx-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mx-modal__panel {
+      width: min(1120px, 100%);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .38);
+      overflow: hidden;
+    }
+
+    .mx-modal__panel--sm {
+      width: min(540px, 100%);
+    }
+
+    .mx-modal__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .mx-modal__head h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .mx-modal__close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .mx-modal__close:hover {
+      background: #f1f5f9;
+    }
+
+    .mx-grid {
+      padding: 18px 22px 22px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .mx-tile {
+      text-align: left;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #e2e8f0;
+      border-top: 4px solid var(--tile-acc, var(--brand-blue));
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+    }
+
+    .mx-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, .35);
+      border-color: var(--tile-acc, var(--brand-blue));
+    }
+
+    .mx-tile.is-current {
+      background: #fff7ed;
+      border-color: var(--brand-orange);
+      box-shadow: 0 0 0 2px rgba(242, 101, 34, .22);
+    }
+
+    .mx-tile__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mx-tile__num {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--tile-acc, var(--brand-blue));
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mx-tile__cur {
+      font-size: 11px;
+      font-weight: 800;
+      color: #c2410c;
+    }
+
+    .mx-tile__title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .mx-keys {
+      padding: 16px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mx-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 14.5px;
+    }
+
+    .mx-key-row kbd {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 0 #cbd5e1;
+      color: var(--brand-blue);
     }
 
     .mx-laser-canvas {
@@ -4077,8 +4260,10 @@
         class="fa-solid fa-chevron-right"></i></button>
     <span class="nav__sep"></span>
     <button type="button" id="agendaBtn" title="Về mục lục (M)"><i class="fa-solid fa-list-ul"></i></button>
+    <button type="button" id="gridBtn" title="Danh sách tất cả slide (G)"><i class="fa-solid fa-table-cells"></i></button>
     <button type="button" id="laserBtn" title="Bút laser thuyết trình (L)" aria-pressed="false"><i
         class="fa-solid fa-bullseye"></i></button>
+    <button type="button" id="helpBtn" title="Phím tắt trình chiếu (?)"><i class="fa-regular fa-circle-question"></i></button>
     <button type="button" id="fullscreenBtn" title="Toàn màn hình (F)"><i class="fa-solid fa-expand"></i></button>
   </nav>
 
@@ -4216,6 +4401,10 @@
       document.addEventListener('keydown', function (e) {
         if (e.altKey || e.ctrlKey || e.metaKey) return;
         if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+        if (e.key === 'Escape' && window.__closeModals && window.__closeModals()) { e.preventDefault(); return; }
+        if (e.key === 'g' || e.key === 'G') { e.preventDefault(); if (window.__toggleGrid) window.__toggleGrid(); return; }
+        if (e.key === '?' || (e.key === '/' && e.shiftKey)) { e.preventDefault(); if (window.__toggleHelp) window.__toggleHelp(); return; }
+        if (window.__hasOpenModal && window.__hasOpenModal()) return;
         switch (e.key) {
           case 'ArrowRight': case 'PageDown': case 'Enter':
             if (e.key === 'Enter' && e.target.closest && e.target.closest('button, a')) return;
@@ -4354,7 +4543,7 @@
 
           window.addEventListener('mousemove', function (e) {
             if (!laserOn) return;
-            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg'));
+            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg, .mx-modal'));
             dot.style.transform = 'translate3d(' + e.clientX + 'px, ' + e.clientY + 'px, 0)';
             dot.classList.add('is-visible');
             dot.classList.toggle('is-dim', overUi);
@@ -4367,7 +4556,7 @@
 
           window.addEventListener('mousedown', function (e) {
             if (e.button !== 0) return;
-            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg'));
+            var overUi = !!(e.target && e.target.closest && e.target.closest('.nav, button, a, .seg, .mx-modal'));
             if (laserOn && !overUi) dot.classList.add('is-pressed');
             if (!overUi) spawnRipple(e.clientX, e.clientY, laserOn);
           }, { passive: true });
@@ -4381,6 +4570,98 @@
           });
         })();
       }
+
+      // 11. Xem tổng quan lưới slide (G) & Bảng phím tắt (?)
+      (function initModals() {
+        var SEC_COLORS = { '0': '#005b9f', '1': '#f26522', '2': '#005b9f', '3': '#4f46e5', '4': '#e11d48', '5': '#059669', 'qa': '#f26522', 'end': '#0f2137' };
+
+        var gridModal = document.createElement('div');
+        gridModal.className = 'mx-modal';
+        gridModal.setAttribute('role', 'dialog');
+        gridModal.setAttribute('aria-label', 'Danh sách tất cả slide');
+        gridModal.innerHTML =
+          '<div class="mx-modal__panel">' +
+          '<div class="mx-modal__head"><h3><i class="fa-solid fa-table-cells"></i>Danh sách slide (' + total + ' trang)</h3>' +
+          '<button type="button" class="mx-modal__close" aria-label="Đóng">&times;</button></div>' +
+          '<div class="mx-grid" id="mxGridList"></div>' +
+          '</div>';
+        document.body.appendChild(gridModal);
+
+        var helpModal = document.createElement('div');
+        helpModal.className = 'mx-modal';
+        helpModal.setAttribute('role', 'dialog');
+        helpModal.setAttribute('aria-label', 'Phím tắt trình chiếu');
+        helpModal.innerHTML =
+          '<div class="mx-modal__panel mx-modal__panel--sm">' +
+          '<div class="mx-modal__head"><h3><i class="fa-regular fa-circle-question"></i>Phím tắt trình chiếu</h3>' +
+          '<button type="button" class="mx-modal__close" aria-label="Đóng">&times;</button></div>' +
+          '<div class="mx-keys">' +
+          '<div class="mx-key-row"><span>Slide trước / Slide sau</span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Về trang Mục lục</span><span><kbd>M</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Xem tổng quan &amp; nhảy nhanh slide</span><span><kbd>G</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Bật / tắt Bút Laser thuyết trình</span><span><kbd>L</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Toàn màn hình</span><span><kbd>F</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Về trang đầu / trang cuối</span><span><kbd>Home</kbd> <kbd>End</kbd></span></div>' +
+          '<div class="mx-key-row"><span>Mở / đóng bảng phím tắt</span><span><kbd>?</kbd> <kbd>Esc</kbd></span></div>' +
+          '</div></div>';
+        document.body.appendChild(helpModal);
+
+        var gridList = gridModal.querySelector('#mxGridList');
+
+        function renderGridList() {
+          gridList.innerHTML = slides.map(function (s, idx) {
+            var lbl = s.getAttribute('aria-label') || ('Slide ' + (idx + 1));
+            var sec = s.dataset.section || '0';
+            var acc = SEC_COLORS[sec] || '#005b9f';
+            var isCur = idx === cur;
+            return '<button type="button" class="mx-tile' + (isCur ? ' is-current' : '') + '" data-idx="' + idx + '" style="--tile-acc:' + acc + '">' +
+              '<span class="mx-tile__top"><span class="mx-tile__num">' + String(idx + 1).padStart(2, '0') + '</span>' +
+              (isCur ? '<span class="mx-tile__cur">Đang xem</span>' : '') + '</span>' +
+              '<span class="mx-tile__title">' + lbl.replace(/</g, '&lt;') + '</span>' +
+              '</button>';
+          }).join('');
+        }
+
+        function closeAll() {
+          var was = gridModal.classList.contains('is-open') || helpModal.classList.contains('is-open');
+          gridModal.classList.remove('is-open');
+          helpModal.classList.remove('is-open');
+          return was;
+        }
+
+        gridList.addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-idx]');
+          if (!btn) return;
+          go(parseInt(btn.dataset.idx, 10));
+          closeAll();
+        });
+
+        [gridModal, helpModal].forEach(function (m) {
+          m.addEventListener('click', function (e) {
+            if (e.target === m || e.target.closest('.mx-modal__close')) closeAll();
+          });
+        });
+
+        window.__hasOpenModal = function () {
+          return gridModal.classList.contains('is-open') || helpModal.classList.contains('is-open');
+        };
+        window.__closeModals = closeAll;
+        window.__toggleGrid = function () {
+          var open = !gridModal.classList.contains('is-open');
+          closeAll();
+          if (open) { renderGridList(); gridModal.classList.add('is-open'); }
+        };
+        window.__toggleHelp = function () {
+          var open = !helpModal.classList.contains('is-open');
+          closeAll();
+          if (open) helpModal.classList.add('is-open');
+        };
+
+        var gBtn = document.getElementById('gridBtn');
+        var hBtn = document.getElementById('helpBtn');
+        if (gBtn) gBtn.addEventListener('click', window.__toggleGrid);
+        if (hBtn) hBtn.addEventListener('click', window.__toggleHelp);
+      })();
 
       fit();
       fitSlides();
