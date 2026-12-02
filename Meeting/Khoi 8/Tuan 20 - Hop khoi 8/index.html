@@ -4421,6 +4421,7 @@
           }
           window.__toggleLaser = function () { setLaser(!laserOn); };
           if (laserBtn) laserBtn.addEventListener('click', function () { setLaser(!laserOn); });
+          setLaser(true);
 
           function spawnRipple(x, y, isLaser) {
             if (reduceMotion) return;
